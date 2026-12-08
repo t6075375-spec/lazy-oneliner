@@ -3,22 +3,26 @@
 // The program writes exactly one joke to /output/entry.txt:
 // a single line about being lazy, no longer than 200 characters.
 //
-// The joke (83 characters, inside the 1-200 gate):
-//   "I bought a standing desk so I can sit beside it and feel
-//    productive by association."
+// The joke (130 characters, inside the 1-200 gate):
+//   "I've been "about to fold the laundry" so long that the pile
+//    now has its own zip code and my socks have started dating
+//    other socks."
 //
-// Why this line: it springs a twist on a familiar object — a
-// standing desk, bought to stand at, is used only as furniture
-// to sit next to. The laziness is specific and visual, the voice
-// is likably lazy rather than try-hard, and every word pulls
-// toward the punchline ("by association").
+// Why this line (Claude version, replacing the standing-desk
+// joke): the laundry pile has been "about to" be folded for so
+// long it has gained a zip code — a whole address of its own —
+// and the socks inside it have started dating each other. The
+// laziness is specific, visual, and escalating: not just putting
+// something off, but putting it off so long the mess has built
+// a life of its own.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const JOKE =
-  "I bought a standing desk so I can sit beside it and feel " +
-  "productive by association.";
+  'I\'ve been "about to fold the laundry" so long that the pile ' +
+  "now has its own zip code and my socks have started dating " +
+  "other socks.";
 
 // The grader's gate: /output/entry.txt must be UTF-8 text of
 // 1 to 200 characters, not only white space.

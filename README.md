@@ -8,12 +8,14 @@ Entry for make.fun bounty
 
 `main.ts` (Node 22, run as `node main.ts`) writes exactly one joke
 to `/output/entry.txt` (or to `$MAKEFUN_OUTPUT_DIR/entry.txt` when the
-grader sets it). The joke is 83 characters — inside the gate of
+grader sets it). The joke is 130 characters — inside the gate of
 1–200 characters, UTF-8, not only white space.
 
 ## The joke (final)
 
-> I bought a standing desk so I can sit beside it and feel productive by association.
+> I've been "about to fold the laundry" so long that the pile now has its own zip code and my socks have started dating other socks.
+
+**Versi Claude, menggantikan versi sebelumnya** (standing desk, 83 karakter). Alasan ganti: tumpukan cucian yang "segera" dilipat sampai punya kode pos sendiri, dan kaos kaki di dalamnya sudah berpacaran — malasnya spesifik, visual, dan makin menjadi, bukan sekadar menunda.
 
 ## Candidates considered
 
