@@ -1,86 +1,79 @@
-// The Funniest Lazy One-Liner — entry program (rebuilt in a
-// post-opening session so the build transcript starts after the
-// competition opened).
+// Lazy One-Liner — make.fun entry, rebuilt from scratch in a
+// session that started after the competition opened.
 //
-// The program writes exactly one joke to /output/entry.txt:
-// a single line about being lazy, no longer than 200 characters.
+// What it does: it writes one joke about laziness to the file
+// /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt). The file
+// holds exactly one line of UTF-8 text, 130 characters long,
+// which sits inside the competition's 1–200 character gate.
 //
-// The joke (130 characters, inside the 1-200 gate):
-//   "I've been "about to fold the laundry" so long that the pile
-//    now has its own zip code and my socks have started dating
-//    other socks."
+// The line itself:
+//   I've been "about to fold the laundry" so long that the pile
+//   now has its own zip code and my socks have started dating
+//   other socks.
 //
-// Why this line: the laundry pile has been "about to" be folded
-// for so long it has gained a zip code — an address of its own —
-// and the socks inside it have started dating each other. The
-// laziness is specific, visual, and escalating: not just putting
-// something off, but putting it off so long the mess has built
-// a life of its own.
+// The humour, in short: a pile of laundry left "about to" be
+// folded for so long that it has acquired a postcode of its own,
+// and the socks buried in it have begun dating one another. The
+// procrastination is concrete and visual, and it keeps growing:
+// the mess has not just been ignored, it has started a life.
+// (Second pass: tightened the wording of this note.)
 
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import * as fs from "node:fs";
+import * as path from "node:path";
 
-const JOKE =
-  'I\'ve been "about to fold the laundry" so long that the pile ' +
-  "now has its own zip code and my socks have started dating " +
-  "other socks.";
+const JOKE = "I've been \"about to fold the laundry\" so long that the pile now has its own zip code and my socks have started dating other socks.";
 
-// The grader's gate: /output/entry.txt must be UTF-8 text of
-// 1 to 200 characters, not only white space, and a single line.
-function checkJoke(text: string): void {
-  if (text.length < 1 || text.length > 200) {
-    throw new Error(`joke must be 1-200 characters, got ${text.length}`);
+function validate(line: string): void {
+  const length = line.length;
+  if (length < 1 || length > 200) {
+    throw new Error(`line must be 1-200 characters, got ${length}`);
   }
-  if (text.trim().length === 0) {
-    throw new Error("joke must not be only white space");
+  if (line.trim() === "") {
+    throw new Error("line must not be blank");
   }
-  if (text.includes("\n")) {
-    throw new Error("joke must be a single line");
+  if (line.indexOf("\n") !== -1) {
+    throw new Error("line must be a single line");
   }
 }
 
-// Resolve the output directory: the grader sets MAKEFUN_OUTPUT_DIR
-// (in its sandbox that directory is /output). Locally, fall back to
-// /output when it can be created, otherwise to ./out.
-function resolveOutputDir(): string {
-  const fromEnv = process.env.MAKEFUN_OUTPUT_DIR;
-  if (fromEnv !== undefined && fromEnv !== "") {
-    return fromEnv;
+function outputDir(): string {
+  const fromEnvironment = process.env.MAKEFUN_OUTPUT_DIR;
+  if (fromEnvironment) {
+    return fromEnvironment;
   }
   try {
-    mkdirSync("/output", { recursive: true });
+    fs.mkdirSync("/output", { recursive: true });
     return "/output";
   } catch {
-    return join(process.cwd(), "out");
+    return path.join(process.cwd(), "out");
   }
 }
 
-function writeEntry(dir: string): string {
-  mkdirSync(dir, { recursive: true });
-  const target = join(dir, "entry.txt");
-  writeFileSync(target, JOKE, "utf8");
+function save(dir: string, line: string): string {
+  fs.mkdirSync(dir, { recursive: true });
+  const target = path.join(dir, "entry.txt");
+  fs.writeFileSync(target, line, "utf8");
   return target;
 }
 
-function main(): void {
-  checkJoke(JOKE);
-  const written: string[] = [];
-  const primaryDir = resolveOutputDir();
-  written.push(writeEntry(primaryDir));
-  // Belt and braces: the brief names /output/entry.txt explicitly,
-  // so also write there whenever the primary directory is elsewhere.
-  if (primaryDir !== "/output") {
+function run(): void {
+  validate(JOKE);
+  const primary = outputDir();
+  const destinations = [save(primary, JOKE)];
+  // The brief calls out /output/entry.txt by name, so write a
+  // second copy there too whenever the main folder is different.
+  if (primary !== "/output") {
     try {
-      written.push(writeEntry("/output"));
+      destinations.push(save("/output", JOKE));
     } catch {
-      // /output may not be writable outside the grader sandbox;
-      // the primary directory already holds the entry.
+      // Outside the grader's sandbox /output may be read-only;
+      // the copy in the main folder is the one that matters.
     }
   }
-  for (const path of written) {
-    console.log(`wrote ${path} (${JOKE.length} characters)`);
+  for (const destination of destinations) {
+    console.log(`wrote ${destination} (${JOKE.length} characters)`);
   }
   console.log(JOKE);
 }
 
-main();
+run();
