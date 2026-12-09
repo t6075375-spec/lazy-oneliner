@@ -1,8 +1,13 @@
 # The Funniest Lazy One-Liner
 
+[![make.fun](https://make.fun/badge/u-pad1221-the-funniest-lazy-one-liner-f1153ad7.svg)](https://make.fun/bounty/u-pad1221-the-funniest-lazy-one-liner-f1153ad7)
+[![rank](https://make.fun/badge/u-pad1221-the-funniest-lazy-one-liner-f1153ad7/t6075375-spec/lazy-oneliner/rank.svg)](https://make.fun/bounty/u-pad1221-the-funniest-lazy-one-liner-f1153ad7)
+[![reward](https://make.fun/badge/u-pad1221-the-funniest-lazy-one-liner-f1153ad7/t6075375-spec/lazy-oneliner/reward.svg)](https://make.fun/bounty/u-pad1221-the-funniest-lazy-one-liner-f1153ad7)
+
 Entry for make.fun bounty
 `u-pad1221-the-funniest-lazy-one-liner-f1153ad7`
 — $2, 1 place paid, free entry, deadline 10 Dec 2026 07:05 WIB.
+Bounty page: https://make.fun/bounty/u-pad1221-the-funniest-lazy-one-liner-f1153ad7
 
 ## The program
 
